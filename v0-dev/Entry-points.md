@@ -1,41 +1,43 @@
-### Important notes
-* All points are JSON-safe
-* In GET parameters, you can choose data serialization format: JSON, XML, or YAML. Default is JSON.
-* `TIMESTAMP` format: string in form `YYYY-mm-dd hh:MM:SS.sss`
-* To separate arguments of array type, use dash (elem1-elem2-elem3-...).
-* Any parameters other than ones in the request path are optional. For more information, see [here](Parameters.md). 
-
-### Authorization of requests
-In POST and GET requests, keys `id` - `INT64` (ID of user requesting a download) and `token` - `STRING` (time token with corresponding requested intentions) are mandatory.
-
-### Access points
-The following tables specify arguments, return values and implementation statuses of each access point. Some arguments (like often ID) can be a part of an url (e.g. `accounts/12345678/profile`) and some can be query parameters (e.g. `accounts/12345678/intersections?other=87654321`). They all are described in one column: `Parameters`.
+# Important notes
+## Authorization of requests
+Authorization (if necessary) is performed via `Authorization` HTTP header, in the format `<user ID>-<user key>`
+## SELF-Methods
+Points are marked as SELF-Method if they can take the id from the authorization header for non-access operations
 
 # Account operations
 <table>
     <tr>
-        <td>Path</td>
-        <td>Returns</td>
-        <td>Parameters</td>
-        <td>Current version and last applied commit</td>
+        <td align="center" rowspan="2">Path</td>
+        <td align="center" rowspan="2">HTTP method</td>
+        <td align="center" rowspan="2">Self-method</td>
+        <td align="center" rowspan="2">Need authorization</td>
+        <td align="center" rowspan="2">Returns on success</td>
+        <td align="center" colspan="2">Parameters (GET or declaration on URL)</td>
+        <td align="center" rowspan="2">POST form</td>
     </tr>
     <tr>
-        <td><code>accounts</code>/<code><code>INT64</code>:user</code></td>
-        <td>All available data for requesting user.</td>
-        <td><code>user</code>: ID of requested user</td>
-        <td>**Not implemented**</td>
+        <td align="center">Required</td>
+        <td align="center">Optional</td>
     </tr>
     <tr>
-        <td><code>accounts</code>/<code><code>INT64</code>:user</code>/<code>profile</code></td>
-        <td>All available data about profile of requested user</td>
-        <td><code>user</code>: ID of requested user</td>
-        <td>**Not implemented**</td>
+        <td><code>accounts</code>/@<code>&lt;user&gt;</code></td>
+        <td align="center">GET</td>
+        <td align="center">On condition (<code>user</code> = <code>"me"</code>)</td>
+        <td align="center">False</td>
+        <td>Information about account of requested user</td>
+        <td><code>user</code> <code>INT64</code>, <code>"me"</code>: ID of requested user</td>
+        <td align="center">-</td>
+        <td align="center">-</td>
     </tr>
     <tr>
-        <td><code>accounts</code>/<code><code>INT64</code>:user</code>/<code>intersections</code></td>
-        <td>All channels where both users are present</td>
-        <td><code>user</code>: ID of requested user<br><code>other</code>: ID of a target user of intersection</td>
-        <td><b>Not implemented</b></td>
+        <td><code>accounts</code>/@<code>&lt;user&gt;</code>/<code>profile</code></td>
+        <td align="center">GET</td>
+        <td align="center">On condition (<code>user</code> = <code>"me"</code>)</td>
+        <td align="center">Need permission</td>
+        <td>Profile of requested user</td>
+        <td><code>user</code> <code>INT64</code>, <code>"me"</code>: ID of requested user</td>
+        <td align="center">-</td>
+        <td align="center">-</td>
     </tr>
 </table>
 
