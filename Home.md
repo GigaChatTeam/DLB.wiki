@@ -2,8 +2,8 @@
 
 ***
 
-#Table of versions
+# Table of versions
 
-| Version tag | Compatibility range | Initial commit | Last verified commit | Documentation                         |
-|:-----------:|:-------------------:|:--------------:|:--------------------:|:--------------------------------------|
-|   v0-dev    |                     |                |                      | [GitHub-wiki](v0-dev/Entry-points.md) |
+| Version tag | Compatibility range | Initial commit | Last verified commit | Documentation                      |
+|:-----------:|:-------------------:|:--------------:|:--------------------:|:-----------------------------------|
+|   v0-dev    |                     |                |                      | [GitHub-wiki](v0-dev/Entry-points) |
