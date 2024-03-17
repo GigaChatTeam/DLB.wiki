@@ -107,4 +107,88 @@ The following tables specify arguments, return values and implementation statuse
             </ul>
         </td>
     </tr>
+    <tr>
+        <td><code>channel</code>/<code><<code>INT64</code>id></code></td>
+        <td align="center">GET</td>
+        <td align="center">False</td>
+        <td align="center">Need permission</td>
+        <td>Meta information about the channel and information about the user's status in the channel</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>channel/&lt;`INT64`:channel&gt;/message</td>
+        <td></td>
+        <td>False</td>
+        <td>All user permissions in specified channel</td>
+        <td>`channel`: ID of requested channel</td>
+        <td>**Not implemented**</td>
+    </tr>
+    <tr>
+        <td>channel/&lt;`INT64`:channel&gt;/messages/history</td>
+        <td></td>
+        <td>False</td>
+        <td>Specified (older) versions of requested messages</td>
+        <td>* `channel`: ID of requested channel&lt;br&gt; * `message` - `TIMESTAMP`: id of requested message&lt;br&gt; * `start` - `TIMESTAMP`: oldest message time&lt;br&gt; * `end` - `TIMESTAMP`: most recent message time&lt;br&gt; * `limit` - `INT8`: amount of requested messages</td>
+        <td>**Not implemented**</td>
+    </tr>
+    <tr>
+        <td>channel/&lt;`INT64`:channel&gt;/messages/edited</td>
+        <td></td>
+        <td>True</td>
+        <td>Deleted messages in requested channel</td>
+        <td>* `channel`: ID of requested channel&lt;br&gt; * `message` - `TIMESTAMP`: id of requested message&lt;br&gt; * `start` - `TIMESTAMP`: oldest message time&lt;br&gt; * `end` - `TIMESTAMP`: most recent message time&lt;br&gt; * `limit` - `INT8`: count of requested messages</td>
+        <td>**Not implemented**</td>
+    </tr>
+    <tr>
+        <td>channel/&lt;`INT64`:channel&gt;/messages/deleted</td>
+        <td></td>
+        <td>True</td>
+        <td>User rights settings in requested channel</td>
+        <td>* `channel`: ID of requested channel&lt;br&gt; * `user`: ID of requested user&lt;br&gt; *  `role`: ID of requested role</td>
+        <td>**Not implemented**</td>
+    </tr>
+    <tr>
+        <td>channel/&lt;`INT64`:channel&gt;/permissions</td>
+        <td></td>
+        <td></td>
+        <td>Statistics of requested channel</td>
+        <td>* `channel`: ID of requested channel&lt;br&gt; 8* `group` - `STRING[]`: statistics selection keys&lt;br&gt; * `order` - `STRING[]`: filtering for selection</td>
+        <td>**Not implemented**</td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
 </table>
+
+
+urlpatterns = [0
+    path('channel/', include([
+        path('by/', include([
+            path('invitation', handlers.Channels.Invitations.verify_uri),
+            path('id/<int:channel>', include([
+                path('', handlers.Channels.Meta.get_meta),
+                path('/message', include([
+                    path('', passer),
+                    path('/<int:message>', passer)
+                ])),
+                path('/messages/', include([
+                    path('history', handlers.Channels.Messages.History.messages),
+                    path('edited', passer),
+                    path('deleted', passer)
+                ])),
+            ])),
+        ])),
+        path('search', passer)
+    ])),
+    path('user/', include([
+        path('@me', include([
+            path('/channels', handlers.Channels.Users.get_self_presence_list)
+        ])),
+        path('@<int:account>', passer)
+    ]))
+]

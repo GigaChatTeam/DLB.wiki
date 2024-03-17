@@ -4,6 +4,6 @@
 
 # Table of versions
 
-| Version tag | Compatibility range | Initial commit | Last verified commit | Documentation                      |
-|:-----------:|:-------------------:|:--------------:|:--------------------:|:-----------------------------------|
-|   v0-dev    |                     |                |                      | [GitHub-wiki](v0-dev/Entry-points) |
+| Version tag | Compatibility range | Initial commit | Last verified commit | Documentation      |
+|:-----------:|:-------------------:|:--------------:|:--------------------:|:-------------------|
+|   v0-dev    |          -          |       -        |          -           | <center>-</center> |
