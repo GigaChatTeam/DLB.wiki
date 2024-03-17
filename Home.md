@@ -4,6 +4,6 @@
 
 # Table of versions
 
-| Version tag | Compatibility range | Initial commit | Last verified commit | Documentation      |
-|:-----------:|:-------------------:|:--------------:|:--------------------:|:-------------------|
-|   v0-dev    |          -          |       -        |          -           | <center>-</center> |
+| Version tag | Compatibility range | Initial commit | End of support | Last verified commit | Documentation |
+|:-----------:|:-------------------:|:--------------:|:--------------:|:--------------------:|:--------------|
+|   v0-dev    |          -          |       -        |       -        |          -           |               |

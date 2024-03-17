@@ -9,5 +9,4 @@
 |  \<T\>[]  |  ARRAY OF \<T\>  | <center>-<center/>                              | Array of elements of type T, separated with `&` symbol |                                                                                                                                                                    |
 |  \<T\>$   |  OPTIONAL \<T\>  | <center>-<center/>                              | Filed marked `$` can be not specified                  |                                                                                                                                                                    |
 |  \<T\>?   |   NULLABLE <T>   | <center>-<center/>                              | Field marked `?` can be `null`                         |                                                                                                                                                                    |
-
-
+|   SORT    |        -         | `ASC`, `DESC`                                   | Type of sorting (ascending/descending)                 | <ul><li>Not case sensitive</li></ul>                                                                                                                               |

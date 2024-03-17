@@ -9,7 +9,7 @@
 In POST and GET requests, keys `id` - `INT64` (ID of user requesting a download) and `token` - `STRING` (time token with corresponding requested intentions) are mandatory.
 
 ### Access points
-The following tables specify arguments, return values and implementation statuses of each access point. Some arguments (like often ID) can be a part of a url (e.g. `accounts/12345678/profile`) and some can be query parameters (e.g. `accounts/12345678/intersections?other=87654321`). They all are described in one column: `Parameters`.
+The following tables specify arguments, return values and implementation statuses of each access point. Some arguments (like often ID) can be a part of an url (e.g. `accounts/12345678/profile`) and some can be query parameters (e.g. `accounts/12345678/intersections?other=87654321`). They all are described in one column: `Parameters`.
 
 # Account operations
 <table>
@@ -103,64 +103,82 @@ The following tables specify arguments, return values and implementation statuse
         <td align="center">-</td>
         <td>
             <ul>
-                <li><code>reason</code> <code>STRING</code>: reason for deleting the invitation link</li>
+                <li><code>reason</code> <code>STRING$?</code>: reason for deleting the invitation link</li>
             </ul>
         </td>
     </tr>
     <tr>
-        <td><code>channel</code>/<code><<code>INT64</code>id></code></td>
+        <td><code>channel</code>/<code>&lt;channel&gt;</code></td>
         <td align="center">GET</td>
         <td align="center">False</td>
         <td align="center">Need permission</td>
         <td>Meta information about the channel and information about the user's status in the channel</td>
-        <td></td>
+        <td align="center">-</td>
+        <td align="center">-</td>
+        <td align="center">-</td>
     </tr>
     <tr>
-        <td>channel/&lt;`INT64`:channel&gt;/message</td>
-        <td></td>
-        <td>False</td>
-        <td>All user permissions in specified channel</td>
-        <td>`channel`: ID of requested channel</td>
-        <td>**Not implemented**</td>
+        <td><code>channel</code>/<code>&lt;channel&gt;</code>/<code>message</code></td>
+        <td align="center">POST</td>
+        <td align="center">Need permission</td>
+        <td align="center">True</td>
+        <td>Information about sent message</td>
+        <td>
+            <ul>
+                <li><code>channel</code> <code>INT64</code>: ID of channel to post new message</li>
+            </ul>
+        </td>
+        <td align="center">-</td>
+        <td>
+            <ul>
+                <li><code>type</code> <code>STRING</code>: type of new message</li>
+                <li><code>data</code> <code>STRING?</code>: text data of new message</li>
+                <li><code>answer</code> <code>INT64?</code>: ID of message that is being answered</li>
+                <li><code>files</code> <code>INT64[]?</code>: array of IDs attachments files</li>
+                <li><code>media</code> <code>INT64[][]?</code>: media group of message</li>
+            </ul>
+        </td>
     </tr>
     <tr>
-        <td>channel/&lt;`INT64`:channel&gt;/messages/history</td>
-        <td></td>
-        <td>False</td>
-        <td>Specified (older) versions of requested messages</td>
-        <td>* `channel`: ID of requested channel&lt;br&gt; * `message` - `TIMESTAMP`: id of requested message&lt;br&gt; * `start` - `TIMESTAMP`: oldest message time&lt;br&gt; * `end` - `TIMESTAMP`: most recent message time&lt;br&gt; * `limit` - `INT8`: amount of requested messages</td>
-        <td>**Not implemented**</td>
+        <td rowspan="2"><code>channel</code>/<code>&lt;channel&gt;</code>/<code>messages</code></td>
+        <td align="center">GET</td>
+        <td align="center">False</td>
+        <td align="center">Need permission</td>
+        <td>Information about messages</td>
+        <td>
+            <ul>
+                <li><code>channel</code> <code>INT64</code>: ID of channel to load messages</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li><code>start</code> <code>TIMESTAMP</code>: timestamp from which to start selection</li>
+                <li><code>end</code> <code>TIMESTAMP</code>: timestamp on which to end selection</li>
+                <li><code>sort</code> <code>SORT</code>: type of selection sorting</li>
+                <li><code>limit</code> <code>INT64</code>: limit of messages selection</li>
+                <li><code>offset</code> <code>INT64</code>: offset of messages selection</li>
+            </ul>
+        </td>
+        <td align="center">-</td>
     </tr>
     <tr>
-        <td>channel/&lt;`INT64`:channel&gt;/messages/edited</td>
-        <td></td>
-        <td>True</td>
-        <td>Deleted messages in requested channel</td>
-        <td>* `channel`: ID of requested channel&lt;br&gt; * `message` - `TIMESTAMP`: id of requested message&lt;br&gt; * `start` - `TIMESTAMP`: oldest message time&lt;br&gt; * `end` - `TIMESTAMP`: most recent message time&lt;br&gt; * `limit` - `INT8`: count of requested messages</td>
-        <td>**Not implemented**</td>
-    </tr>
-    <tr>
-        <td>channel/&lt;`INT64`:channel&gt;/messages/deleted</td>
-        <td></td>
-        <td>True</td>
-        <td>User rights settings in requested channel</td>
-        <td>* `channel`: ID of requested channel&lt;br&gt; * `user`: ID of requested user&lt;br&gt; *  `role`: ID of requested role</td>
-        <td>**Not implemented**</td>
-    </tr>
-    <tr>
-        <td>channel/&lt;`INT64`:channel&gt;/permissions</td>
-        <td></td>
-        <td></td>
-        <td>Statistics of requested channel</td>
-        <td>* `channel`: ID of requested channel&lt;br&gt; 8* `group` - `STRING[]`: statistics selection keys&lt;br&gt; * `order` - `STRING[]`: filtering for selection</td>
-        <td>**Not implemented**</td>
-    </tr>
-    <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
+        <td align="center">DELETE</td>
+        <td align="center">True</td>
+        <td align="center">True</td>
+        <td>Statistics of deleted messages</td>
+        <td>
+            <ul>
+                <li><code>channel</code> <code>INT64</code>: ID of channel to delete messages</li>
+            </ul>
+        </td>
+        <td align="center">-</td>
+        <td>
+            <ul>
+                <li><code>start</code> <code>TIMESTAMP</code>: timestamp from which to start deletion</li>
+                <li><code>end</code> <code>TIMESTAMP</code>: timestamp on which to end deletion</li>
+                <li><code>sort</code> <code>SORT</code>: type of deletion sorting</li>
+                <li><code>limit</code> <code>INT64</code>: limit of messages deletion</li>
+            </ul>
+        </td>
     </tr>
 </table>
