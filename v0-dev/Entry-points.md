@@ -118,7 +118,20 @@ The following tables specify arguments, return values and implementation statuse
         <td align="center">-</td>
     </tr>
     <tr>
-        <td><code>channel</code>/<code>&lt;channel&gt;</code>/<code>message</code></td>
+        <td rowspan="2"><code>channel</code>/<code>&lt;channel&gt;</code>/<code>message</code></td>
+        <td align="center">GET</td>
+        <td align="center">False</td>
+        <td align="center">Need permission</td>
+        <td>Data of message from requested channel with specified id</td>
+        <td>
+            <ul>
+                <li><code>id</code> <code>INT64</code>: ID of request message</li>
+            </ul>
+        </td>
+        <td align="center">-</td>
+        <td align="center">-</td>
+    </tr>
+    <tr>
         <td align="center">POST</td>
         <td align="center">Need permission</td>
         <td align="center">True</td>
@@ -180,5 +193,49 @@ The following tables specify arguments, return values and implementation statuse
                 <li><code>limit</code> <code>INT64</code>: limit of messages deletion</li>
             </ul>
         </td>
+    </tr>
+    <tr>
+        <td><code>channel</code>/<code>&lt;channel&gt;</code>/<code>messages</code>/<code>edited</code></td>
+        <td align="center">GET</td>
+        <td align="center">True</td>
+        <td align="center">True</td>
+        <td>Information about edited messages</td>
+        <td>
+            <ul>
+                <li><code>channel</code> <code>INT64</code>: ID of channel to load messages</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li><code>start</code> <code>TIMESTAMP</code>: timestamp from which to start selection</li>
+                <li><code>end</code> <code>TIMESTAMP</code>: timestamp on which to end selection</li>
+                <li><code>sort</code> <code>SORT</code>: type of selection sorting</li>
+                <li><code>limit</code> <code>INT64</code>: limit of messages selection</li>
+                <li><code>offset</code> <code>INT64</code>: offset of messages selection</li>
+            </ul>
+        </td>
+        <td align="center">-</td>
+    </tr>
+    <tr>
+        <td><code>channel</code>/<code>&lt;channel&gt;</code>/<code>messages</code>/<code>deleted</code></td>
+        <td align="center">GET</td>
+        <td align="center">True</td>
+        <td align="center">True</td>
+        <td>Information about deleted messages</td>
+        <td>
+            <ul>
+                <li><code>channel</code> <code>INT64</code>: ID of channel to load messages</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li><code>start</code> <code>TIMESTAMP</code>: timestamp from which to start selection</li>
+                <li><code>end</code> <code>TIMESTAMP</code>: timestamp on which to end selection</li>
+                <li><code>sort</code> <code>SORT</code>: type of selection sorting</li>
+                <li><code>limit</code> <code>INT64</code>: limit of messages selection</li>
+                <li><code>offset</code> <code>INT64</code>: offset of messages selection</li>
+            </ul>
+        </td>
+        <td align="center">-</td>
     </tr>
 </table>
