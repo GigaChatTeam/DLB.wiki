@@ -1,8 +1,16 @@
-# Important notes
-## Authorization of requests
-Authorization (if necessary) is performed via `Authorization` HTTP header, in the format `<user ID>-<user key>`
-## SELF-Methods
-Points are marked as SELF-Method if they can take the id from the authorization header for non-access operations
+# API
+
+## Important notes
+### Authorization in requests
+Authorization (if necessary) is performed via `Authorization` HTTP header, in format `<user ID>-<user key>`
+### SELF-methods
+In this documentation, a method is marked "SELF-method" if it can use user ID from `Authorization` header. It may or may not use it depending on certain conditions being met.
+### POST and Return format
+As specified in `Content-Type` header.
+### Argument types
+`?` after type means "optional", `[]` means array. <br>
+`TIMESTAMP` is [[TODO: add descripiton]] <br>
+`SORTING` is [[TODO: add description]] <br>
 
 # Account operations
 <table>
@@ -10,11 +18,11 @@ Points are marked as SELF-Method if they can take the id from the authorization 
         <td align="center" rowspan="2">Path</td>
         <td align="center" rowspan="2">HTTP method</td>
         <td align="center" rowspan="2">Self-method</td>
-        <td align="center" rowspan="2">Need authorization</td>
-        <td align="center" rowspan="2">Returns on success</td>
-        <td align="center" colspan="2">Parameters (GET or declaration on URL)</td>
-        <td align="center" rowspan="2">POST form</td>
-    </tr>
+        <td align="center" rowspan="2">Access requirements</td>
+        <td align="center" rowspan="2">Returns</td>
+        <td align="center" colspan="2">HTTP parameters</td>
+        <td align="center" rowspan="2">POST parameters</td>
+    </tr> 
     <tr>
         <td align="center">Required</td>
         <td align="center">Optional</td>
@@ -22,12 +30,12 @@ Points are marked as SELF-Method if they can take the id from the authorization 
     <tr>
         <td><code>accounts</code>/@<code>&lt;user&gt;</code></td>
         <td align="center">GET</td>
-        <td align="center">On condition (<code>user</code> = <code>"me"</code>)</td>
-        <td align="center">False</td>
-        <td>Information about account of requested user</td>
+        <td align="center">Yes, if <code>user</code> is <code>"me"</code></td>
+        <td align="center">None</td>
+        <td>Information about an account (Note: "account" means things like banner, PFP, name E.T.C.)</td>
         <td>
             <ul>
-                <li><code>user</code> - <code>INT64</code>, <code>"me"</code>: ID of requested user</li>
+                <li><code>user</code> - <code>INT64</code> | <code>"me"</code> - ID of requested user</li>
             </ul>
         </td>
         <td align="center">-</td>
@@ -36,12 +44,12 @@ Points are marked as SELF-Method if they can take the id from the authorization 
     <tr>
         <td><code>accounts</code>/@<code>&lt;user&gt;</code>/<code>profile</code></td>
         <td align="center">GET</td>
-        <td align="center">On condition (<code>user</code> = <code>"me"</code>)</td>
-        <td align="center">Need permission</td>
-        <td>Profile of requested user</td>
+        <td align="center">Yes, if <code>user</code> is <code>"me"</code></td>
+        <td align="center">A permission to view profile</td>
+        <td>Profile of requested user (Note: "profile" means posts, comments and activity of the user)</td>
         <td>
             <ul>
-                <li><code>user</code> - <code>INT64</code>, <code>"me"</code>: ID of requested user</li>
+                <li><code>user</code> - <code>INT64</code> | <code>"me"</code>: ID of requested user</li>
             </ul>
         </td>
         <td align="center">-</td>
@@ -49,16 +57,16 @@ Points are marked as SELF-Method if they can take the id from the authorization 
     </tr>
 </table>
 
-# Channels operations
+# Channel operations
 <table>
     <tr>
         <td align="center" rowspan="2">Path</td>
         <td align="center" rowspan="2">HTTP method</td>
-        <td align="center" rowspan="2">Is administration</td>
-        <td align="center" rowspan="2">Need authorization</td>
-        <td align="center" rowspan="2">Returns on success</td>
-        <td align="center" colspan="2">Parameters (GET or declaration on URL)</td>
-        <td align="center" rowspan="2">POST form</td>
+        <td align="center" rowspan="2">Is administrative</td>
+        <td align="center" rowspan="2">Access requirements</td>
+        <td align="center" rowspan="2">Returns>/td>
+        <td align="center" colspan="2">HTTP parameters</td>
+        <td align="center" rowspan="2">POST parameters</td>
     </tr>
     <tr>
         <td align="center">Required</td>
@@ -68,52 +76,52 @@ Points are marked as SELF-Method if they can take the id from the authorization 
         <td rowspan="3"><code>channel</code>/<code>invitation</code></td>
         <td align="center">GET</td>
         <td align="center">False</td>
-        <td align="center">False</td>
-        <td>Meta information about the channel available via this invitation link</td>
+        <td align="center">None</td>
+        <td>Information about the channel available with the invitation link</td>
         <td>
             <ul>
-                <li><code>uri</code> - <code>STRING</code>: code of the invitation link</li>
+                <li><code>uri</code> - <code>STRING</code>: invitation link</li>
             </ul>
         </td>
         <td>
             <ul>
-                <li><code>meta</code> - <code>BOOLEAN</code>: if true, it returns only channel ID</li>
+                <li><code>meta</code> - <code>BOOLEAN</code>: if false, request returns only channel ID</li>
             </ul>
         </td>
         <td align="center">-</td>
     </tr>
     <tr>
         <td align="center">POST</td>
-        <td align="center">Need permission</td>
-        <td align="center">Need permission</td>
-        <td>Link-invitation to the channel and information about it</td>
+        <td align="center">True</td>
+        <td align="center">Permission</td>
+        <td>Channel invitation link with some additional information</td>
         <td>
             <ul>
-                <li><code>channel</code> - <code>INT64</code>: channel ID to which you need to make an invitation link</li>
+                <li><code>channel</code> - <code>INT64</code>: channel ID</li>
             </ul>
         </td>
         <td align="center">-</td>
         <td>
             <ul>
-                <li><code>expires</code> - <code>TIMESTAMP</code>: timestamp when the link expires</li>
-                <li><code>max-uses</code> - <code>INT16</code>: maximum number of entries</li>
+                <li><code>expires</code> - <code>TIMESTAMP</code>: expiration timestamp</li>
+                <li><code>max-uses</code> - <code>INT16</code>: maximum amount of usages</li>
             </ul>
         </td>
     </tr>
     <tr>
         <td align="center">DELETE</td>
-        <td align="center">Owner<br>or need permission</td>
         <td align="center">True</td>
-        <td>Meta information about the channel available via this invitation link</td>
+        <td align="center">Ownership | Permission</td>
+        <td>Same as GET</td>
         <td>
             <ul>
-                <li><code>uri</code> - <code>STRING</code>: code of the invitation link</li>
+                <li><code>uri</code> - <code>STRING</code>: invitation link</li>
             </ul>
         </td>
         <td align="center">-</td>
         <td>
             <ul>
-                <li><code>reason</code> - <code>STRING$?</code>: reason for deleting the invitation link</li>
+                <li><code>reason</code> - <code>STRING$?</code>: reason for deleting the link</li>
             </ul>
         </td>
     </tr>
@@ -121,8 +129,8 @@ Points are marked as SELF-Method if they can take the id from the authorization 
         <td><code>channel</code>/<code>&lt;channel&gt;</code></td>
         <td align="center">GET</td>
         <td align="center">False</td>
-        <td align="center">Need permission</td>
-        <td>Meta information about the channel and information about the user's status in the channel</td>
+        <td align="center">Permission</td>
+        <td>Information about the channel</td>
         <td align="center">-</td>
         <td align="center">-</td>
         <td align="center">-</td>
@@ -131,8 +139,8 @@ Points are marked as SELF-Method if they can take the id from the authorization 
         <td rowspan="2"><code>channel</code>/<code>&lt;channel&gt;</code>/<code>message</code></td>
         <td align="center">GET</td>
         <td align="center">False</td>
-        <td align="center">Need permission</td>
-        <td>Data of message from requested channel with specified id</td>
+        <td align="center">Permission</td>
+        <td>Message data from requested channel with specified id</td>
         <td>
             <ul>
                 <li><code>id</code> - <code>INT64</code>: ID of request message</li>
@@ -143,22 +151,22 @@ Points are marked as SELF-Method if they can take the id from the authorization 
     </tr>
     <tr>
         <td align="center">POST</td>
-        <td align="center">Need permission</td>
         <td align="center">True</td>
+        <td align="center">Permission</td>
         <td>Information about sent message</td>
         <td>
             <ul>
-                <li><code>channel</code> - <code>INT64</code>: ID of channel to post new message</li>
+                <li><code>channel</code> - <code>INT64</code>: Channel ID (where to send new message)</li>
             </ul>
         </td>
         <td align="center">-</td>
         <td>
             <ul>
-                <li><code>type</code> - <code>STRING</code>: type of new message</li>
-                <li><code>data</code> - <code>STRING?</code>: text data of new message</li>
-                <li><code>answer</code> - <code>INT64?</code>: ID of message that is being answered</li>
-                <li><code>files</code> - <code>INT64[]?</code>: array of IDs attachments files</li>
-                <li><code>media</code> - <code>INT64[][]?</code>: media group of message</li>
+                <li><code>type</code> - <code>STRING</code>: Message type</li>
+                <li><code>data</code> - <code>STRING?</code>: Message text</li>
+                <li><code>answer</code> - <code>INT64?</code>: Response ID</li>
+                <li><code>files</code> - <code>INT64[]?</code>: Array of IDs of attached files</li>
+                <li><code>media</code> - <code>INT64[][]?</code>: Media layout (See documentation: [[TODO: add link]])</li>
             </ul>
         </td>
     </tr>
@@ -166,20 +174,20 @@ Points are marked as SELF-Method if they can take the id from the authorization 
         <td rowspan="2"><code>channel</code>/<code>&lt;channel&gt;</code>/<code>messages</code></td>
         <td align="center">GET</td>
         <td align="center">False</td>
-        <td align="center">Need permission</td>
+        <td align="center">Permission</td>
         <td>Information about messages</td>
         <td>
             <ul>
-                <li><code>channel</code> - <code>INT64</code>: ID of channel to load messages</li>
+                <li><code>channel</code> - <code>INT64</code>: Channel ID</li>
             </ul>
         </td>
         <td>
             <ul>
-                <li><code>start</code> - <code>TIMESTAMP</code>: timestamp from which to start selection</li>
-                <li><code>end</code> - <code>TIMESTAMP</code>: timestamp on which to end selection</li>
-                <li><code>sort</code> - <code>SORT</code>: type of selection sorting</li>
-                <li><code>limit</code> - <code>INT64</code>: limit of messages selection</li>
-                <li><code>offset</code> - <code>INT64</code>: offset of messages selection</li>
+                <li><code>start</code> - <code>TIMESTAMP</code>: oldest message</li>
+                <li><code>end</code> - <code>TIMESTAMP</code>: latest message</li>
+                <li><code>sort</code> - <code>SORT</code>: sorting key/type</li>
+                <li><code>limit</code> - <code>INT64</code>: maximum amount of selected messages</li>
+                <li><code>offset</code> - <code>INT64</code>: message selection offset from `start`</li>
             </ul>
         </td>
         <td align="center">-</td>
@@ -187,20 +195,19 @@ Points are marked as SELF-Method if they can take the id from the authorization 
     <tr>
         <td align="center">DELETE</td>
         <td align="center">True</td>
-        <td align="center">True</td>
-        <td>Statistics of deleted messages</td>
+        <td align="center">Authorization</td>
+        <td>Information about deleted messages</td>
         <td>
             <ul>
-                <li><code>channel</code> - <code>INT64</code>: ID of channel to delete messages</li>
+                <li><code>channel</code> - <code>INT64</code>: Channel ID</li>
             </ul>
         </td>
         <td align="center">-</td>
         <td>
             <ul>
-                <li><code>start</code> - <code>TIMESTAMP</code>: timestamp from which to start deletion</li>
-                <li><code>end</code> - <code>TIMESTAMP</code>: timestamp on which to end deletion</li>
-                <li><code>sort</code> - <code>SORT</code>: type of deletion sorting</li>
-                <li><code>limit</code> - <code>INT64</code>: limit of messages deletion</li>
+                <li><code>start</code> - <code>TIMESTAMP</code>: oldest message </li>
+                <li><code>end</code> - <code>TIMESTAMP</code>: latest message</li>
+                <li><code>limit</code> - <code>INT64</code>: maximum messages to be deleted</li>
             </ul>
         </td>
     </tr>
@@ -208,20 +215,20 @@ Points are marked as SELF-Method if they can take the id from the authorization 
         <td><code>channel</code>/<code>&lt;channel&gt;</code>/<code>messages</code>/<code>edited</code></td>
         <td align="center">GET</td>
         <td align="center">True</td>
-        <td align="center">True</td>
+        <td align="center">Authorization</td>
         <td>Information about edited messages</td>
         <td>
             <ul>
-                <li><code>channel</code> - <code>INT64</code>: ID of channel to load messages</li>
+                <li><code>channel</code> - <code>INT64</code>: Channel ID</li>
             </ul>
         </td>
         <td>
             <ul>
-                <li><code>start</code> - <code>TIMESTAMP</code>: timestamp from which to start selection</li>
-                <li><code>end</code> - <code>TIMESTAMP</code>: timestamp on which to end selection</li>
-                <li><code>sort</code> - <code>SORT</code>: type of selection sorting</li>
-                <li><code>limit</code> - <code>INT64</code>: limit of messages selection</li>
-                <li><code>offset</code> - <code>INT64</code>: offset of messages selection</li>
+                <li><code>start</code> - <code>TIMESTAMP</code>: oldest message</li>
+                <li><code>end</code> - <code>TIMESTAMP</code>: latest message</li>
+                <li><code>sort</code> - <code>SORT</code>: sorting key/type</li>
+                <li><code>limit</code> - <code>INT64</code>: maximum messages to be returned</li>
+                <li><code>offset</code> - <code>INT64</code>: message selection offset, from `start`</li>
             </ul>
         </td>
         <td align="center">-</td>
@@ -230,20 +237,20 @@ Points are marked as SELF-Method if they can take the id from the authorization 
         <td><code>channel</code>/<code>&lt;channel&gt;</code>/<code>messages</code>/<code>deleted</code></td>
         <td align="center">GET</td>
         <td align="center">True</td>
-        <td align="center">True</td>
+        <td align="center">Authorization</td>
         <td>Information about deleted messages</td>
         <td>
             <ul>
-                <li><code>channel</code> - <code>INT64</code>: ID of channel to load messages</li>
+                <li><code>channel</code> - <code>INT64</code>: Channel ID</li>
             </ul>
         </td>
         <td>
             <ul>
-                <li><code>start</code> - <code>TIMESTAMP</code>: timestamp from which to start selection</li>
-                <li><code>end</code> - <code>TIMESTAMP</code>: timestamp on which to end selection</li>
-                <li><code>sort</code> - <code>SORT</code>: type of selection sorting</li>
-                <li><code>limit</code> - <code>INT64</code>: limit of messages selection</li>
-                <li><code>offset</code> - <code>INT64</code>: offset of messages selection</li>
+                <li><code>start</code> - <code>TIMESTAMP</code>: oldest message </li>
+                <li><code>end</code> - <code>TIMESTAMP</code>: latest message</li>
+                <li><code>sort</code> - <code>SORT</code>: sorting key.type</li>
+                <li><code>limit</code> - <code>INT64</code>: maximum returned messages</li>
+                <li><code>offset</code> - <code>INT64</code>: message selection offset</li>
             </ul>
         </td>
         <td align="center">-</td>
