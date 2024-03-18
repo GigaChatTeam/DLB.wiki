@@ -9,8 +9,8 @@ In this documentation, a method is marked "SELF-method" if it can use user ID fr
 As specified in `Content-Type` header.
 ### Argument types
 `?` after type means "optional", `[]` means array. <br>
-`TIMESTAMP` is [[TODO: add descripiton]] <br>
-`SORTING` is [[TODO: add description]] <br>
+`TIMESTAMP`: see [[Parameters]] <br>
+`SORTING`: see [[Parameters]] <br>
 
 # Account operations
 <table>
